@@ -1,0 +1,1 @@
+import{r as t}from"./request.CHZsmxgk.js";const n=(n={})=>t({url:"/testinfo/Instrumentinfo/list",data:n}),s=n=>t({url:`/testinfo/Instrumentinfo/${n}`}),o=n=>t({url:"/testinfo/Instrumentinfo",method:"POST",data:n}),e=n=>t({url:"/testinfo/Instrumentinfo",method:"PUT",data:n}),r=n=>t({url:`/testinfo/Instrumentinfo/${n}`,method:"DELETE"});export{s as a,o as b,r as d,n as g,e as u};

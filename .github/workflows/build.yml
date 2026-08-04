@@ -58,7 +58,7 @@ jobs:
       - name: Cordova Prepare iOS
         run: |
           cordova platform add ios
-          cordova build ios --debug --device --buildFlag="-allowProvisioningUpdates"
+          cordova prepare ios
 
       - name: Build unsigned .app
         run: |

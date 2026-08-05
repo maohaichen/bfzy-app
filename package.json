@@ -1,6 +1,6 @@
 {
   "name": "com.example.bfzy",
-  "displayName": "BFZY",
+  "displayName": "信息管理系统",
   "version": "1.0.0",
   "description": "A sample Apache Cordova application that responds to the deviceready event.",
   "main": "index.js",

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <widget id="com.example.bfzy" version="3.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
-    <name>报废资源管理</name>
+    <name>信息管理系统</name>
     <description>报废资源管理系统 - 基于 RuoYi 后台</description>
     <author email="admin@bfzy.com">BFZY Team</author>
     <content src="index.html" />

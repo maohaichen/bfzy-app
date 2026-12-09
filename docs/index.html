@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+/* GitHub Pages 静态快照垫片：接管 /api/visitors 请求，返回内联数据 */
+window.__SNAPSHOT_DATA__ = {"generated_at":"2026-12-09 11:02:35","masked":true,"latest":{"date":"2026-12-09","total":1,"visitors":[{"id":18,"name":"杨*伟","phone":"135****2131","company":"个人","id_type":"居民身份证","id_number":"3509******0117","category":"其他（学校、面试、拜访人员）","category_note":"","purpose":"面试","photo_url":"assets/avatar-blank.svg","sign_url":"assets/avatar-blank.svg","submit_time":"2026-12-09 10:00:38","status":"in","created_at":"2026-12-09 10:00:38","research":"","visit_person":"","approver":"陈*均","approve_status":"approved","approve_time":"2026-12-09 10:02:13","approve_remark":"","person_code":"Y14","plate_number":"","companions":0,"companions_detail":null}]},"byDate":{"2026-12-09":{"date":"2026-12-09","total":1,"visitors":[{"id":18,"name":"杨*伟","phone":"135****2131","company":"个人","id_type":"居民身份证","id_number":"3509******0117","category":"其他（学校、面试、拜访人员）","category_note":"","purpose":"面试","photo_url":"assets/avatar-blank.svg","sign_url":"assets/avatar-blank.svg","submit_time":"2026-12-09 10:00:38","status":"in","created_at":"2026-12-09 10:00:38","research":"","visit_person":"","approver":"陈*均","approve_status":"approved","approve_time":"2026-12-09 10:02:13","approve_remark":"","person_code":"Y14","plate_number":"","companions":0,"companions_detail":null}]},"2026-12-08":{"date":"2026-12-08","total":0,"visitors":[]},"2026-12-07":{"date":"2026-12-07","total":0,"visitors":[]},"2026-12-06":{"date":"2026-12-06","total":0,"visitors":[]},"2026-12-05":{"date":"2026-12-05","total":0,"visitors":[]},"2026-12-04":{"date":"2026-12-04","total":0,"visitors":[]},"2026-12-03":{"date":"2026-12-03","total":0,"visitors":[]}}};
+(function(){
+  var orig = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function(input, init){
+    var url = String((input && input.url) || input || '');
+    if (url.indexOf('/api/visitors') >= 0){
+      var day = '';
+      try { day = new URLSearchParams(url.split('?')[1] || '').get('date') || ''; } catch(e){}
+      var s = window.__SNAPSHOT_DATA__;
+      var data = s.byDate[day] || s.latest || {date: day, total: 0, visitors: []};
+      var body = JSON.stringify({code:0, success:true, data:data});
+      return Promise.resolve(new Response(body, {status:200, headers:{'Content-Type':'application/json; charset=utf-8'}}));
+    }
+    if (orig) return orig(input, init);
+    return Promise.reject(new Error('offline snapshot'));
+  };
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日访客 · 投屏看板</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: radial-gradient(ellipse at top, #0a2540 0%, #050d1a 55%, #020610 100%);
+    color: #e8f1ff;
+    user-select: none;
+  }
+  .board { display: flex; flex-direction: column; height: 100vh; padding: 18px 28px; }
+  /* 顶部 */
+  .header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 2px solid rgba(56, 189, 248, .35);
+    padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .title { font-size: 44px; font-weight: 700; letter-spacing: 6px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; }
+  .title .sub { font-size: 20px; letter-spacing: 2px; -webkit-text-fill-color: #7da0c9; margin-left: 14px; }
+  .meta { display: flex; align-items: baseline; gap: 26px; font-size: 22px; color: #9fc3e8; }
+  .meta .count { font-size: 34px; color: #fbbf24; font-weight: 700; }
+  .clock { font-size: 30px; color: #e2f3ff; font-variant-numeric: tabular-nums; }
+  /* 列表区 */
+  .list-wrap { flex: 1; overflow: hidden; position: relative; }
+  .list { display: flex; flex-direction: column; gap: 14px; }
+  /* 访客卡片 */
+  .card {
+    display: flex; align-items: center; gap: 26px;
+    background: linear-gradient(100deg, rgba(15, 46, 82, .85), rgba(10, 32, 60, .55));
+    border: 1px solid rgba(72, 138, 220, .45); border-radius: 14px;
+    padding: 16px 26px; box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+    min-height: 168px; transition: border-color .5s, box-shadow .5s, transform .5s;
+  }
+  .card.new { border-color: #fbbf24; box-shadow: 0 0 26px rgba(251, 191, 36, .45); }
+  .card .photo {
+    width: 128px; height: 160px; flex: 0 0 auto; border-radius: 8px; overflow: hidden;
+    background: #123; display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(255,255,255,.18);
+  }
+  .card .photo img { width: 100%; height: 100%; object-fit: contain; background: #0b1a2b; display: block; }
+  .card .photo .ph { font-size: 22px; color: #6b8db8; text-align: center; line-height: 1.5; }
+  .card .info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .card .row1 { display: flex; align-items: baseline; gap: 18px; }
+  .card .name { font-size: 34px; font-weight: 700; color: #fff; }
+  .card .tag {
+    font-size: 17px; padding: 2px 12px; border-radius: 999px;
+    background: rgba(56, 189, 248, .16); color: #7dd3fc; border: 1px solid rgba(56,189,248,.35);
+  }
+  .card .time { font-size: 18px; color: #8fb3dc; margin-left: auto; }
+  .card .detail { font-size: 22px; color: #cfe4fa; line-height: 1.4; }
+  .card .detail b { color: #fcd34d; font-weight: 600; }
+  /* 空态 */
+  .empty {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 38px; color: #5d7ea6; letter-spacing: 4px;
+  }
+  /* 底部状态 */
+  .footer { display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; color: #6482a6; padding-top: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: #22c55e; margin-right: 6px; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .err { color: #f87171; }
+
+/* ===== 审核情况徽标 / 详情弹层 v2.5 ===== */
+#list .card{position:relative;cursor:pointer}
+.vst{position:absolute;top:10px;right:14px;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:1px;border:1px solid transparent}
+.vst.pending{background:rgba(255,176,32,.16);color:#ffc247;border-color:rgba(255,176,32,.45)}
+.vst.approved{background:rgba(52,199,89,.16);color:#4ade80;border-color:rgba(52,199,89,.45)}
+.vst.rejected,.vst.failed{background:rgba(255,77,77,.16);color:#ff7b7b;border-color:rgba(255,77,77,.45)}
+.vst-modal{position:fixed;inset:0;background:rgba(4,10,20,.8);display:flex;align-items:center;justify-content:center;z-index:99}
+.vst-box{min-width:520px;max-width:82vw;max-height:84vh;overflow:auto;background:#0f1e30;border:1px solid rgba(120,180,255,.25);border-radius:18px;padding:26px 30px;color:#e6eefc;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vst-hd{display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;margin-bottom:14px}
+.vst-close{font-size:26px;color:#8aa4c8;cursor:pointer;padding:0 6px}
+.vst-tb{width:100%;border-collapse:collapse;font-size:20px}
+.vst-tb td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.vst-tb td:first-child{color:#8aa4c8;width:150px;white-space:nowrap}
+.vst-tb td:last-child{word-break:break-word;line-height:1.5;max-width:56vw}
+.vst-tb td.s-pending{color:#ffc247;font-weight:700}
+.vst-tb td.s-approved{color:#4ade80;font-weight:700}
+.vst-tb td.s-rejected,.vst-tb td.s-failed{color:#ff7b7b;font-weight:700}
+.vst-ft{margin-top:14px;font-size:15px;color:#6f88a8;text-align:center}
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="header">
+    <div class="title"><span id="titleText">今日访客</span><span class="sub">VISITOR BOARD</span></div>
+    <div class="meta">
+      <span><span id="countLabel">今日</span> <span class="count" id="total">0</span> 人</span>
+      <span id="date"></span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
+  <div class="list-wrap">
+    <div class="list" id="list"></div>
+  </div>
+  <div class="footer">
+    <span><span class="dot"></span>实时更新中（每 10 秒自动刷新）</span>
+    <span id="status"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var REFRESH_MS = 10000;          // 刷新间隔 10 秒
+  var SCROLL_STEP = 1.2;           // 自动滚动速度（px/帧）
+  var SCROLL_DELAY = 3000;         // 滚动到新内容前的停留 ms
+  var listEl = document.getElementById('list');
+  var totalEl = document.getElementById('total');
+  var statusEl = document.getElementById('status');
+  var lastIds = new Set();         // 上一次已展示的记录 id 集合（用于新到高亮）
+  var scrollTimer = null;
+  var stayTimer = null;
+  // 支持 ?date=YYYY-MM-DD 回看指定日期（值班核对用），缺省为当天
+  var viewDate = (new URLSearchParams(location.search).get('date') || '').trim();
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function clockTick() {
+    var d = new Date();
+    document.getElementById('clock').textContent =
+      pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    document.getElementById('date').textContent = viewDate
+      ? viewDate
+      : (d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+        ['日','一','二','三','四','五','六'][d.getDay()]);
+  }
+
+  // 照片 URL 归一化：带域名的统一取 /uploads/ 路径走本站，避免历史域名失效
+  function localPhoto(url) {
+    if (!url) return '';
+    var u = String(url).trim();
+    var m = /\/uploads\/[^?#\s]+/.exec(u);
+    if (m) return m[0];
+    try {
+      return u.replace(/^https?:\/\/[^\/]+/, location.origin);
+    } catch (e) { return u; }
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function cardHtml(v, isNew) {
+    var photo = localPhoto(v.photo_url);
+    var photoHtml = photo
+      ? '<img src="' + esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+        '<div class="ph" style="display:none">无照片</div>'
+      : '<div class="ph">无照片</div>';
+    var purpose = esc(v.purpose || '—');
+    var company = esc(v.company || '');
+    // 历史记录中的旧类别文案统一按新规则展示
+    var LEGACY_CAT = {
+      '公司合同制人员': '合同制人员（总部 / 时代 / 时代供应商）',
+      '外协人员（含外校师生等）': '外协人员（供应商、外校师生等）'
+    };
+    var catText = LEGACY_CAT[v.category] || v.category || '';
+    return '<div class="card' + (isNew ? ' new' : '') + '">' +
+      '<div class="photo">' + photoHtml + '</div>' +
+      '<div class="info">' +
+        '<div class="row1"><span class="name">' + esc(v.name || '') + '</span>' +
+          '<span class="tag">' + esc(catText) + '</span>' +
+          (v.status === 'out' ? '<span class="tag" style="background:rgba(248,113,113,.15);color:#fca5a5;border-color:rgba(248,113,113,.4)">已离开</span>' : '') +
+          '<span class="time">' + esc(v.submit_time || '') + '</span></div>' +
+        '<div class="detail">电话：' + esc(v.phone || '—') +
+          (company ? '　单位：' + company : '') +
+          '　事由：<b>' + purpose + '</b></div>' +
+      '</div></div>';
+  }
+
+  function render(visitors) {
+    var newIds = new Set(visitors.map(function (v) { return v.id; }));
+    var html = '';
+    visitors.forEach(function (v) { html += cardHtml(v, !lastIds.has(v.id)); });
+    listEl.innerHTML = html || ('<div class="empty">' + (viewDate ? (viewDate + ' 暂无访客登记') : '今日暂无访客登记') + '</div>');
+    totalEl.textContent = visitors.length;
+    lastIds = newIds;
+  }
+
+  function fetchData() {
+    var d = new Date();
+    var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var target = viewDate || today;
+    return fetch('/api/visitors?date=' + encodeURIComponent(target), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (obj) {
+        if (!obj.success) throw new Error(obj.errMsg || '接口错误');
+        return obj.data.visitors || [];
+      });
+  }
+
+  function scheduleScroll() {
+    clearTimeout(stayTimer);
+    stayTimer = setTimeout(function () {
+      clearInterval(scrollTimer);
+      scrollTimer = setInterval(function () {
+        var wrap = listEl.parentElement;
+        if (!wrap) return;
+        var maxScroll = listEl.scrollHeight - wrap.clientHeight;
+        if (maxScroll <= 0) { clearInterval(scrollTimer); return; }
+        if (wrap.scrollTop >= maxScroll) {
+          clearInterval(scrollTimer);
+          wrap.scrollTop = 0;
+          scheduleScroll();
+          return;
+        }
+        wrap.scrollTop += SCROLL_STEP;
+      }, 16);
+    }, SCROLL_DELAY);
+  }
+
+  function refresh() {
+    fetchData().then(function (visitors) {
+      render(visitors);
+      statusEl.textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      scheduleScroll();
+    }).catch(function (e) {
+      statusEl.innerHTML = '<span class="err">连接失败：' + esc(e.message) + '</span>';
+    });
+  }
+
+  if (viewDate) {
+    var titleText = document.getElementById('titleText');
+    if (titleText) titleText.textContent = '访客记录';
+    var countLabel = document.getElementById('countLabel');
+    if (countLabel) countLabel.textContent = viewDate.slice(5);
+  }
+
+  clockTick();
+  setInterval(clockTick, 1000);
+  refresh();
+  setInterval(refresh, REFRESH_MS);
+})();
+
+/* ===== 审核通过情况叠加层 v2.5（外挂：fetch 拦截 + 监听重绘） ===== */
+(function () {
+  var ST = { pending: '待审批', approved: '已通过', rejected: '已驳回', failed: '开通失败' };
+  var records = {};          /* id -> visitor */
+  var order = [];            /* 当前列表顺序 */
+  var modal = null, hideTimer = null, moTimer = null;
+
+  function esc2(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function ensureModal() {
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.className = 'vst-modal';
+    modal.style.display = 'none';
+    modal.innerHTML = '<div class="vst-box"><div class="vst-hd"><span id="vstName"></span>'
+      + '<span class="vst-close" id="vstClose">×</span></div>'
+      + '<table class="vst-tb" id="vstTb"></table>'
+      + '<div class="vst-ft">点击任意位置关闭（30 秒后自动关闭）</div></div>';
+    modal.addEventListener('click', closeModal);
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function closeModal() {
+    if (modal) modal.style.display = 'none';
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  }
+
+  function row(k, val, cls) {
+    return '<tr><td>' + k + '</td><td' + (cls ? ' class="' + cls + '"' : '') + '>'
+      + esc2(val == null || val === '' ? '-' : val) + '</td></tr>';
+  }
+
+  function openModal(v) {
+    if (!v) return;
+    ensureModal();
+    // 投屏看板仅展示现场接待所需信息，不再展示审核状态 / 审批人
+    var html = '';
+    if (v.person_code) html += row('人员编号', v.person_code);
+    html += row('来访单位', v.company);
+    html += row('来访意向', v.purpose);
+    if (v.visit_person) html += row('所属拜访人员', v.visit_person);
+    if (v.research) html += row('调研信息', v.research);
+    html += row('接待人', v.approver || 'IT');
+    if (v.plate_number) html += row('车辆', v.plate_number);
+    // 同行人信息：展示每位同行人员明细，无同行人时明确标注
+    var cms = [];
+    if (v.companionList && v.companionList.length) {
+      cms = v.companionList;
+    } else if (v.companions_detail) {
+      try { cms = JSON.parse(v.companions_detail) || []; } catch (e) { cms = []; }
+    }
+    var ct = [];
+    for (var ci = 0; ci < cms.length; ci++) {
+      var c = cms[ci] || {};
+      var bits = [];
+      if (c.phone) bits.push(c.phone);
+      if (c.idno) bits.push(c.idno);
+      ct.push((c.name || '-') + (bits.length ? '（' + bits.join(' / ') + '）' : ''));
+    }
+    html += row('同行人员', ct.length ? ct.join('；') : '无同行人员');
+    html += row('提交时间', v.submit_time);
+    document.getElementById('vstName').textContent = v.name || '访客';
+    document.getElementById('vstTb').innerHTML = html;
+    modal.style.display = 'flex';
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(closeModal, 30000);
+  }
+
+  function decorate() {
+    var list = document.getElementById('list');
+    if (!list) return;
+    var cards = list.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var v = records[String(order[i])];
+      if (!v) continue;
+      var old = card.querySelector('.vst');
+      if (old && old.getAttribute('data-st') === (v.approve_status || 'pending')) continue;
+      if (old) old.parentNode.removeChild(old);
+      var st = v.approve_status || 'pending';
+      var b = document.createElement('div');
+      b.className = 'vst ' + st;
+      b.setAttribute('data-st', st);
+      b.textContent = ST[st] || st;
+      card.appendChild(b);
+    }
+  }
+
+  function ingest(obj) {
+    var vs = (obj && obj.data && obj.data.visitors) || [];
+    order = [];
+    for (var i = 0; i < vs.length; i++) {
+      records[String(vs[i].id)] = vs[i];
+      order.push(vs[i].id);
+    }
+    setTimeout(decorate, 0);
+    setTimeout(decorate, 300);
+  }
+
+  /* 1) 拦截 fetch，拿到看板数据 */
+  var origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = function (input, init) {
+      var url = String((input && input.url) || input || '');
+      var p = origFetch.apply(this, arguments);
+      if (url.indexOf('/api/visitors') >= 0) {
+        try {
+          p.then(function (res) {
+            try { res.clone().json().then(ingest, function () {}); } catch (e) {}
+            return res;
+          }, function () {});
+        } catch (e) {}
+      }
+      return p;
+    };
+  }
+
+  /* 2) 监听列表重绘，兜底补徽标 */
+  function bindObserver() {
+    var list = document.getElementById('list');
+    if (!list || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (moTimer) clearTimeout(moTimer);
+      moTimer = setTimeout(decorate, 60);
+    }).observe(list, { childList: true, subtree: false });
+  }
+
+  /* 3) 事件委托：点击卡片看审核详情 */
+  document.addEventListener('click', function (e) {
+    var card = e.target && e.target.closest ? e.target.closest('#list .card') : null;
+    if (!card) return;
+    var list = document.getElementById('list');
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
+    var idx = cards.indexOf(card);
+    openModal(records[String(order[idx])]);
+  }, true);
+
+  /* 4) 首屏主动取数：首次 fetch 可能早于拦截安装，避免徽标延迟一个刷新周期 */
+  function boardDate() {
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('date') || ''; } catch (e) { q = ''; }
+    if (q) return q;
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function prime() {
+    if (!origFetch) return;
+    try {
+      origFetch.call(window, '/api/visitors?date=' + encodeURIComponent(boardDate()), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (obj) { if (obj) ingest(obj); })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  function boot() {
+    bindObserver();
+    prime();
+    setTimeout(prime, 1500);
+    setTimeout(decorate, 600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<div id="snapshotBanner" style="position:fixed;right:10px;bottom:8px;z-index:9999;font:12px/1.5 sans-serif;color:#5b6472;background:rgba(255,255,255,.9);border:1px solid #dfe4ea;border-radius:6px;padding:4px 8px;">静态快照 2026-12-09 11:02:35｜已脱敏</div>
+</body>
+</html>

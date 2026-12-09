@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-09 11:02:35",
+  "masked": true,
+  "latest": {
+    "date": "2026-12-09",
+    "total": 1,
+    "visitors": [
+      {
+        "id": 18,
+        "name": "杨*伟",
+        "phone": "135****2131",
+        "company": "个人",
+        "id_type": "居民身份证",
+        "id_number": "3509******0117",
+        "category": "其他（学校、面试、拜访人员）",
+        "category_note": "",
+        "purpose": "面试",
+        "photo_url": "assets/avatar-blank.svg",
+        "sign_url": "assets/avatar-blank.svg",
+        "submit_time": "2026-12-09 10:00:38",
+        "status": "in",
+        "created_at": "2026-12-09 10:00:38",
+        "research": "",
+        "visit_person": "",
+        "approver": "陈*均",
+        "approve_status": "approved",
+        "approve_time": "2026-12-09 10:02:13",
+        "approve_remark": "",
+        "person_code": "Y14",
+        "plate_number": "",
+        "companions": 0,
+        "companions_detail": null
+      }
+    ]
+  },
+  "byDate": {
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "total": 1,
+      "visitors": [
+        {
+          "id": 18,
+          "name": "杨*伟",
+          "phone": "135****2131",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3509******0117",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "面试",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-12-09 10:00:38",
+          "status": "in",
+          "created_at": "2026-12-09 10:00:38",
+          "research": "",
+          "visit_person": "",
+          "approver": "陈*均",
+          "approve_status": "approved",
+          "approve_time": "2026-12-09 10:02:13",
+          "approve_remark": "",
+          "person_code": "Y14",
+          "plate_number": "",
+          "companions": 0,
+          "companions_detail": null
+        }
+      ]
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-06": {
+      "date": "2026-12-06",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-05": {
+      "date": "2026-12-05",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "total": 0,
+      "visitors": []
+    }
+  }
+}

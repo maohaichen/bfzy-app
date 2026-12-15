@@ -1,39 +1,69 @@
 {
-  "generated_at": "2026-12-09 11:05:02",
+  "generated_at": "2026-12-15 08:31:50",
   "masked": true,
   "latest": {
-    "date": "2026-12-09",
-    "total": 1,
-    "visitors": [
-      {
-        "id": 18,
-        "name": "杨*伟",
-        "phone": "135****2131",
-        "company": "个人",
-        "id_type": "居民身份证",
-        "id_number": "3509******0117",
-        "category": "其他（学校、面试、拜访人员）",
-        "category_note": "",
-        "purpose": "面试",
-        "photo_url": "assets/avatar-blank.svg",
-        "sign_url": "assets/avatar-blank.svg",
-        "submit_time": "2026-12-09 10:00:38",
-        "status": "in",
-        "created_at": "2026-12-09 10:00:38",
-        "research": "",
-        "visit_person": "",
-        "approver": "陈*均",
-        "approve_status": "approved",
-        "approve_time": "2026-12-09 10:02:13",
-        "approve_remark": "",
-        "person_code": "Y14",
-        "plate_number": "",
-        "companions": 0,
-        "companions_detail": null
-      }
-    ]
+    "date": "2026-12-15",
+    "total": 0,
+    "visitors": []
   },
   "byDate": {
+    "2026-12-15": {
+      "date": "2026-12-15",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-14": {
+      "date": "2026-12-14",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-13": {
+      "date": "2026-12-13",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-12": {
+      "date": "2026-12-12",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "total": 1,
+      "visitors": [
+        {
+          "id": 19,
+          "name": "汤*蕾",
+          "phone": "199****6262",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3507**********2429",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "面试",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-12-11 13:26:37",
+          "status": "in",
+          "created_at": "2026-12-11 13:26:32",
+          "research": "",
+          "visit_person": "",
+          "approver": "陈彦均",
+          "approve_status": "approved",
+          "approve_time": "2026-12-11 13:28:38",
+          "approve_remark": "",
+          "person_code": "T27",
+          "plate_number": "",
+          "companions": 0,
+          "companions_detail": null
+        }
+      ]
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "total": 0,
+      "visitors": []
+    },
     "2026-12-09": {
       "date": "2026-12-09",
       "total": 1,
@@ -44,7 +74,7 @@
           "phone": "135****2131",
           "company": "个人",
           "id_type": "居民身份证",
-          "id_number": "3509******0117",
+          "id_number": "3509**********0117",
           "category": "其他（学校、面试、拜访人员）",
           "category_note": "",
           "purpose": "面试",
@@ -55,7 +85,7 @@
           "created_at": "2026-12-09 10:00:38",
           "research": "",
           "visit_person": "",
-          "approver": "陈*均",
+          "approver": "陈彦均",
           "approve_status": "approved",
           "approve_time": "2026-12-09 10:02:13",
           "approve_remark": "",
@@ -65,36 +95,6 @@
           "companions_detail": null
         }
       ]
-    },
-    "2026-12-08": {
-      "date": "2026-12-08",
-      "total": 0,
-      "visitors": []
-    },
-    "2026-12-07": {
-      "date": "2026-12-07",
-      "total": 0,
-      "visitors": []
-    },
-    "2026-12-06": {
-      "date": "2026-12-06",
-      "total": 0,
-      "visitors": []
-    },
-    "2026-12-05": {
-      "date": "2026-12-05",
-      "total": 0,
-      "visitors": []
-    },
-    "2026-12-04": {
-      "date": "2026-12-04",
-      "total": 0,
-      "visitors": []
-    },
-    "2026-12-03": {
-      "date": "2026-12-03",
-      "total": 0,
-      "visitors": []
     }
   }
 }

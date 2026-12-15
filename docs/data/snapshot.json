@@ -1,16 +1,122 @@
 {
-  "generated_at": "2026-12-15 08:32:58",
+  "generated_at": "2026-12-15 15:08:15",
   "masked": true,
   "latest": {
     "date": "2026-12-15",
-    "total": 0,
-    "visitors": []
+    "total": 2,
+    "visitors": [
+      {
+        "id": 21,
+        "name": "王*轾",
+        "phone": "188****9833",
+        "company": "个人",
+        "id_type": "居民身份证",
+        "id_number": "3509**********0013",
+        "category": "其他（学校、面试、拜访人员）",
+        "category_note": "",
+        "purpose": "面试",
+        "photo_url": "assets/avatar-blank.svg",
+        "sign_url": "assets/avatar-blank.svg",
+        "submit_time": "2026-12-15 14:58:47",
+        "status": "in",
+        "created_at": "2026-12-15 14:58:33",
+        "research": "",
+        "visit_person": "",
+        "approver": "陈彦均",
+        "approve_status": "approved",
+        "approve_time": "2026-12-15 14:59:08",
+        "approve_remark": "",
+        "person_code": "W16",
+        "plate_number": "闽A56C3L",
+        "companions": 1,
+        "companions_detail": null
+      },
+      {
+        "id": 20,
+        "name": "刘*航",
+        "phone": "187****6913",
+        "company": "宁德时代",
+        "id_type": "居民身份证",
+        "id_number": "1873***6913",
+        "category": "客户（时代、CATL 及时代集团相关人员）",
+        "category_note": "",
+        "purpose": "测试问题处理",
+        "photo_url": "assets/avatar-blank.svg",
+        "sign_url": "assets/avatar-blank.svg",
+        "submit_time": "2026-12-15 14:27:20",
+        "status": "in",
+        "created_at": "2026-12-15 14:27:07",
+        "research": "",
+        "visit_person": "",
+        "approver": "IT",
+        "approve_status": "failed",
+        "approve_time": "2026-12-15 14:48:47",
+        "approve_remark": "依赖修复后重推",
+        "person_code": "L16-4",
+        "plate_number": "豫GR361Z",
+        "companions": 2,
+        "companions_detail": null
+      }
+    ]
   },
   "byDate": {
     "2026-12-15": {
       "date": "2026-12-15",
-      "total": 0,
-      "visitors": []
+      "total": 2,
+      "visitors": [
+        {
+          "id": 21,
+          "name": "王*轾",
+          "phone": "188****9833",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3509**********0013",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "面试",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-12-15 14:58:47",
+          "status": "in",
+          "created_at": "2026-12-15 14:58:33",
+          "research": "",
+          "visit_person": "",
+          "approver": "陈彦均",
+          "approve_status": "approved",
+          "approve_time": "2026-12-15 14:59:08",
+          "approve_remark": "",
+          "person_code": "W16",
+          "plate_number": "闽A56C3L",
+          "companions": 1,
+          "companions_detail": null
+        },
+        {
+          "id": 20,
+          "name": "刘*航",
+          "phone": "187****6913",
+          "company": "宁德时代",
+          "id_type": "居民身份证",
+          "id_number": "1873***6913",
+          "category": "客户（时代、CATL 及时代集团相关人员）",
+          "category_note": "",
+          "purpose": "测试问题处理",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-12-15 14:27:20",
+          "status": "in",
+          "created_at": "2026-12-15 14:27:07",
+          "research": "",
+          "visit_person": "",
+          "approver": "IT",
+          "approve_status": "failed",
+          "approve_time": "2026-12-15 14:48:47",
+          "approve_remark": "依赖修复后重推",
+          "person_code": "L16-4",
+          "plate_number": "豫GR361Z",
+          "companions": 2,
+          "companions_detail": null
+        }
+      ]
     },
     "2026-12-14": {
       "date": "2026-12-14",
@@ -92,6 +198,308 @@
           "person_code": "Y14",
           "plate_number": "",
           "companions": 0,
+          "companions_detail": null
+        }
+      ]
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-06": {
+      "date": "2026-12-06",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-05": {
+      "date": "2026-12-05",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "total": 1,
+      "visitors": [
+        {
+          "id": 17,
+          "name": "王*雨",
+          "phone": "136****8337",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3522**********0021",
+          "category": "公务（政府、银行、保险、体系审核人员）",
+          "category_note": "",
+          "purpose": "业务洽谈",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-12-01 08:25:14",
+          "status": "in",
+          "created_at": "2026-12-01 08:25:14",
+          "research": "",
+          "visit_person": "",
+          "approver": "李锋",
+          "approve_status": "approved",
+          "approve_time": "2026-12-01 08:25:42",
+          "approve_remark": "",
+          "person_code": "V20261201082542487",
+          "plate_number": "闽1335A",
+          "companions": 1,
+          "companions_detail": "[{\"name\": \"makie\", \"phone\": \"+864571122\", \"idno\": \"13200254644164\"}]"
+        }
+      ]
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-29": {
+      "date": "2026-11-29",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-28": {
+      "date": "2026-11-28",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "total": 3,
+      "visitors": [
+        {
+          "id": 16,
+          "name": "朱*贵",
+          "phone": "136****8306",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3522**********0326",
+          "category": "客户（时代、CATL 及时代集团相关人员）",
+          "category_note": "",
+          "purpose": "维修/安装",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-11-24 09:29:26",
+          "status": "in",
+          "created_at": "2026-11-24 09:29:26",
+          "research": "",
+          "visit_person": "",
+          "approver": "IT",
+          "approve_status": "approved",
+          "approve_time": "2026-11-24 13:11:51",
+          "approve_remark": "",
+          "person_code": "V20261124131151274",
+          "plate_number": "",
+          "companions": 1,
+          "companions_detail": "[{\"name\": \"王胖子\", \"phone\": \"13635218607\", \"idno\": \"352201199902040036\"}]"
+        },
+        {
+          "id": 15,
+          "name": "爱*仕",
+          "phone": "136****8307",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3522**********0326",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "面试",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-11-24 09:26:39",
+          "status": "in",
+          "created_at": "2026-11-24 09:26:39",
+          "research": "",
+          "visit_person": "",
+          "approver": "陈彦均",
+          "approve_status": "approved",
+          "approve_time": "2026-11-24 13:13:37",
+          "approve_remark": "",
+          "person_code": "V20261124131337042",
+          "plate_number": "",
+          "companions": 0,
+          "companions_detail": null
+        },
+        {
+          "id": 14,
+          "name": "王*美",
+          "phone": "136****8307",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3522**********1236",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "拜访",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-11-24 09:23:40",
+          "status": "in",
+          "created_at": "2026-11-24 09:23:40",
+          "research": "高校就业困难问题",
+          "visit_person": "陈彦均",
+          "approver": "陈彦均",
+          "approve_status": "pending",
+          "approve_time": null,
+          "approve_remark": null,
+          "person_code": null,
+          "plate_number": "闽JSH373",
+          "companions": 0,
+          "companions_detail": null
+        }
+      ]
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-22": {
+      "date": "2026-11-22",
+      "total": 1,
+      "visitors": [
+        {
+          "id": 13,
+          "name": "b*S",
+          "phone": "136****8307",
+          "company": "个人",
+          "id_type": "居民身份证",
+          "id_number": "3522**********0036",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "面试",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-11-22 10:30:25",
+          "status": "in",
+          "created_at": "2026-11-22 10:30:26",
+          "research": "",
+          "visit_person": "",
+          "approver": "陈彦均",
+          "approve_status": "pending",
+          "approve_time": null,
+          "approve_remark": null,
+          "person_code": null,
+          "plate_number": "闽J1156A",
+          "companions": 1,
+          "companions_detail": null
+        }
+      ]
+    },
+    "2026-11-21": {
+      "date": "2026-11-21",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-20": {
+      "date": "2026-11-20",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-19": {
+      "date": "2026-11-19",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-18": {
+      "date": "2026-11-18",
+      "total": 1,
+      "visitors": [
+        {
+          "id": 12,
+          "name": "猫*u",
+          "phone": "136****8307",
+          "company": "AS",
+          "id_type": "居民身份证",
+          "id_number": "3522**********0036",
+          "category": "其他（学校、面试、拜访人员）",
+          "category_note": "",
+          "purpose": "拜访",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-11-18 18:44:29",
+          "status": "in",
+          "created_at": "2026-11-18 18:44:29",
+          "research": "敲他",
+          "visit_person": "陈彦均",
+          "approver": "陈彦均",
+          "approve_status": "pending",
+          "approve_time": null,
+          "approve_remark": null,
+          "person_code": null,
+          "plate_number": null,
+          "companions": null,
+          "companions_detail": null
+        }
+      ]
+    },
+    "2026-11-17": {
+      "date": "2026-11-17",
+      "total": 0,
+      "visitors": []
+    },
+    "2026-11-16": {
+      "date": "2026-11-16",
+      "total": 1,
+      "visitors": [
+        {
+          "id": 10,
+          "name": "l*3",
+          "phone": "173****6674",
+          "company": "宁德博发正昱检测科技有限公司",
+          "id_type": "居民身份证",
+          "id_number": "***",
+          "category": "其它人员（含服务人员）",
+          "category_note": "帮",
+          "purpose": "面试",
+          "photo_url": "assets/avatar-blank.svg",
+          "sign_url": "assets/avatar-blank.svg",
+          "submit_time": "2026-11-16 10:43:47",
+          "status": "in",
+          "created_at": "2026-11-16 10:43:31",
+          "research": "",
+          "visit_person": null,
+          "approver": null,
+          "approve_status": null,
+          "approve_time": null,
+          "approve_remark": null,
+          "person_code": null,
+          "plate_number": null,
+          "companions": null,
           "companions_detail": null
         }
       ]

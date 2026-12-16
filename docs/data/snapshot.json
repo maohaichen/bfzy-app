@@ -1,65 +1,17 @@
 {
-  "generated_at": "2026-12-15 15:36:33",
+  "generated_at": "2026-12-16 10:00:53",
   "masked": true,
   "latest": {
-    "date": "2026-12-15",
-    "total": 2,
-    "visitors": [
-      {
-        "id": 21,
-        "name": "王*轾",
-        "phone": "188****9833",
-        "company": "个人",
-        "id_type": "居民身份证",
-        "id_number": "3509**********0013",
-        "category": "其他（学校、面试、拜访人员）",
-        "category_note": "",
-        "purpose": "面试",
-        "photo_url": "assets/avatar-blank.svg",
-        "sign_url": "assets/avatar-blank.svg",
-        "submit_time": "2026-12-15 14:58:47",
-        "status": "in",
-        "created_at": "2026-12-15 14:58:33",
-        "research": "",
-        "visit_person": "",
-        "approver": "陈彦均",
-        "approve_status": "approved",
-        "approve_time": "2026-12-15 14:59:08",
-        "approve_remark": "",
-        "person_code": "W16",
-        "plate_number": "闽A56C3L",
-        "companions": 1,
-        "companions_detail": null
-      },
-      {
-        "id": 20,
-        "name": "刘*航",
-        "phone": "187****6913",
-        "company": "宁德时代",
-        "id_type": "居民身份证",
-        "id_number": "1873***6913",
-        "category": "客户（时代、CATL 及时代集团相关人员）",
-        "category_note": "",
-        "purpose": "测试问题处理",
-        "photo_url": "assets/avatar-blank.svg",
-        "sign_url": "assets/avatar-blank.svg",
-        "submit_time": "2026-12-15 14:27:20",
-        "status": "in",
-        "created_at": "2026-12-15 14:27:07",
-        "research": "",
-        "visit_person": "",
-        "approver": "IT",
-        "approve_status": "approved",
-        "approve_time": "2026-12-15 15:09:17",
-        "approve_remark": "依赖修复后重推",
-        "person_code": "L1602",
-        "plate_number": "豫GR361Z",
-        "companions": 2,
-        "companions_detail": null
-      }
-    ]
+    "date": "2026-12-16",
+    "total": 0,
+    "visitors": []
   },
   "byDate": {
+    "2026-12-16": {
+      "date": "2026-12-16",
+      "total": 0,
+      "visitors": []
+    },
     "2026-12-15": {
       "date": "2026-12-15",
       "total": 2,
@@ -169,38 +121,6 @@
       "date": "2026-12-10",
       "total": 0,
       "visitors": []
-    },
-    "2026-12-09": {
-      "date": "2026-12-09",
-      "total": 1,
-      "visitors": [
-        {
-          "id": 18,
-          "name": "杨*伟",
-          "phone": "135****2131",
-          "company": "个人",
-          "id_type": "居民身份证",
-          "id_number": "3509**********0117",
-          "category": "其他（学校、面试、拜访人员）",
-          "category_note": "",
-          "purpose": "面试",
-          "photo_url": "assets/avatar-blank.svg",
-          "sign_url": "assets/avatar-blank.svg",
-          "submit_time": "2026-12-09 10:00:38",
-          "status": "in",
-          "created_at": "2026-12-09 10:00:38",
-          "research": "",
-          "visit_person": "",
-          "approver": "陈彦均",
-          "approve_status": "approved",
-          "approve_time": "2026-12-09 10:02:13",
-          "approve_remark": "",
-          "person_code": "Y14",
-          "plate_number": "",
-          "companions": 0,
-          "companions_detail": null
-        }
-      ]
     }
   }
 }

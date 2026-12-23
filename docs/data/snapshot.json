@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 09:04:05",
+  "generated_at": "2026-12-23 09:47:22",
   "masked": true,
   "latest": {
     "date": "2026-12-23",
@@ -23,10 +23,10 @@
         "research": "",
         "visit_person": "",
         "approver": "陈彦均",
-        "approve_status": "pending",
-        "approve_time": null,
-        "approve_remark": null,
-        "person_code": null,
+        "approve_status": "approved",
+        "approve_time": "2026-12-23 09:07:45",
+        "approve_remark": "",
+        "person_code": "W1602",
         "plate_number": "闽A56C3L",
         "companions": 0,
         "companions_detail": null
@@ -56,10 +56,10 @@
           "research": "",
           "visit_person": "",
           "approver": "陈彦均",
-          "approve_status": "pending",
-          "approve_time": null,
-          "approve_remark": null,
-          "person_code": null,
+          "approve_status": "approved",
+          "approve_time": "2026-12-23 09:07:45",
+          "approve_remark": "",
+          "person_code": "W1602",
           "plate_number": "闽A56C3L",
           "companions": 0,
           "companions_detail": null
